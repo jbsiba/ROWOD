@@ -672,14 +672,14 @@ body.has-tabbar .cfg .cfg-go{bottom:calc(62px + env(safe-area-inset-bottom,0px))
 .wod-bar .hero-arr{width:34px;height:34px}
 .wb-prog{height:3px;background:rgba(13,13,14,.18)}
 .wb-prog i{display:block;height:100%;background:#0d0d0e}
-.scr.has-wodbar{padding-top:calc(72px + env(safe-area-inset-top,0px))}
+.scr.has-wodbar{padding-top:72px}
 .scr.has-wodbar>div:nth-child(2):not(.sh):not(.cfg-sec){display:none!important}
 
 /* option steps with the top banner: no bottom ‹ › (the banner arrows and swipe remain) */
 .scr.has-wodbar .cfg-go{display:none!important}
 .scr.cfg.has-wodbar{padding-bottom:40px}
 
-.scr.has-gamebar{padding-top:calc(66px + env(safe-area-inset-top,0px))}
+.scr.has-gamebar{padding-top:62px}
 .wod-bar .hero-arr:disabled{opacity:.3;cursor:default}
 #s-tarot-play>div:first-child{top:calc(52px + env(safe-area-inset-top,0px))!important}
 #s-tarot-play>div:first-child>div:first-child>div:first-child{display:none}
@@ -739,7 +739,7 @@ body.has-tabbar .cfg .cfg-go{bottom:calc(62px + env(safe-area-inset-bottom,0px))
 .wod-entry .wod-icon{color:#0d0d0e}
 
 /* ════════ NAV BANNER (V24) */
-.scr.has-navbar{padding-top:calc(66px + env(safe-area-inset-top,0px))}
+.scr.has-navbar{padding-top:66px}
 .scr.has-navbar .sub-hdr{top:calc(52px + env(safe-area-inset-top,0px))}
 .nav-bar .wb-in{gap:12px}
 #s-timer-run .sub-hdr,#s-wod-run .sub-hdr{position:static}
@@ -773,6 +773,150 @@ body.sf-play #sf-live{opacity:1}
 .sf-chips button{flex-shrink:0;border:1px solid var(--bdr);background:var(--surf);color:var(--fg2);border-radius:20px;padding:7px 14px;font-weight:700;font-size:.85rem;cursor:pointer}
 .sf-chips button small{opacity:.6;font-weight:600;margin-left:3px}
 .sf-chips button.on{background:var(--acc);border-color:var(--acc);color:#0d0d0e}
+
+/* ════════ TAROT compact multi-player (V34) */
+#tarot-panels.compact{display:flex;flex-direction:column;gap:6px}
+#tarot-panels.compact .tp{margin:0;position:relative}
+#tarot-panels.compact .tp-head{position:absolute;top:6px;right:10px;background:none;border:0;padding:0;gap:6px;z-index:1;pointer-events:none}
+#tarot-panels.compact .tp-head>:first-child{display:none}
+#tarot-panels.compact .tp-name{flex:none;max-width:96px;font-size:.82rem;color:var(--fg2)}
+#tarot-panels.compact .tp-head>div:last-child>div:last-child{display:none}
+#tarot-panels.compact .tp-reps-big{font-size:1.15rem}
+#tarot-panels.compact .tp-body{padding:8px 10px!important}
+#tarot-panels.compact .tp-body>div{gap:8px!important;align-items:center!important}
+#tarot-panels.fit .tp-body img:not([style*="width:100%"]){height:var(--ch)!important;width:calc(var(--ch) * .686)!important;border-radius:6px!important}
+#tarot-panels.fit .tp-body>div>div:first-child>div[style*="width:96px"]{height:var(--ch)!important;width:calc(var(--ch) * .686)!important}
+#tarot-panels.fit [title="Use Excuse"]>div{width:calc(var(--ch) * .45)!important;height:calc(var(--ch) * .65)!important}
+#tarot-panels.compact [title="Use Excuse"]>div>div:last-child{font-size:.36rem!important;padding:1px!important}
+#tarot-panels.compact .tp-body [style*="font-size:.75rem"]{display:none}
+#tarot-panels.compact .tp-body [style*="font-size:2.2rem"],#tarot-panels.compact .tp-body [style*="font-size:2.4rem"]{font-size:clamp(1.25rem,calc(var(--ch) * .27),2.2rem)!important;margin-bottom:2px!important}
+#tarot-panels.compact .tp-body [style*="font-size:1.5rem"],#tarot-panels.compact .tp-body [style*="font-size:1.4rem"]{font-size:clamp(1rem,calc(var(--ch) * .19),1.5rem)!important;margin-bottom:0!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#tarot-panels.compact .tp-body [style*="padding-top:4px"]{padding-top:0!important}
+#tarot-panels.compact.tiny .tp-body [style*="font-size:.85rem"]{margin-bottom:0!important}
+#tarot-panels.compact.tiny .tp-body [style*="font-size:1.6rem"]{font-size:1.1rem!important}
+#tarot-panels.compact .tp-bout-box{display:none}
+#tarot-panels.compact.tiny .tp-body{padding:5px 10px!important}
+#tarot-panels.compact.tiny .tp-head{top:4px}
+#s-tarot-play:has(#tarot-panels.tiny) #tarot-deck-info{padding-top:6px!important;padding-bottom:6px!important}
+#tarot-panels.compact.tiny .tp-body [style*="flex:1;min-width:0"]{display:flex;align-items:baseline;gap:8px;min-width:0;padding-right:84px}
+#tarot-panels.compact.tiny .tp-body [style*="font-size:2.2rem"],#tarot-panels.compact.tiny .tp-body [style*="font-size:2.4rem"]{font-size:1.3rem!important;margin:0!important;white-space:nowrap}
+#tarot-panels.compact.tiny .tp-body [style*="font-size:1.5rem"],#tarot-panels.compact.tiny .tp-body [style*="font-size:1.4rem"]{font-size:1.05rem!important;min-width:0}
+#tarot-panels.compact.tiny .tp-head{top:50%;transform:translateY(-50%)}
+
+/* ════════ TAROT big names + joker/excuse dots (V35) */
+.tp-name{font-family:'Barlow Condensed',sans-serif;font-weight:900;font-style:italic;font-size:1.85rem;text-transform:uppercase;line-height:1;letter-spacing:.01em;color:var(--fg)}
+.tp-dots{display:flex;align-items:center;gap:4px;flex-wrap:wrap;max-width:90px}
+.tp-dot{display:block;width:11px;height:11px;border-radius:50%;flex-shrink:0}
+.tp-dot.red{background:#ef4444;box-shadow:0 0 0 2px rgba(239,68,68,.25)}
+.tp-dot.grn{background:#22c55e;box-shadow:0 0 0 2px rgba(34,197,94,.25)}
+#tarot-panels.compact .tp-head{flex-direction:row;align-items:center;gap:8px}
+#tarot-panels.compact .tp-name{max-width:160px;font-size:clamp(1.5rem,calc(var(--ch) * .25),2rem);color:var(--fg)}
+#tarot-panels.compact.tiny .tp-name{font-size:1.4rem;max-width:120px}
+#tarot-panels.compact.tiny .tp-body [style*="flex:1;min-width:0"]{padding-right:var(--hw,165px)}
+#tarot-panels.compact .tp-dots{max-width:60px}
+#tarot-panels.compact .tp-dot{width:9px;height:9px}
+
+/* ════════ fill the screen + big totals (V36) */
+.tp-reps-big{font-family:'Barlow Condensed',sans-serif;font-weight:900;font-style:italic;font-size:1.85rem;line-height:1}
+#tarot-panels.compact .tp-reps-big{font-size:clamp(1.5rem,calc(var(--ch) * .25),2rem)}
+#tarot-panels.compact.tiny .tp-reps-big{font-size:1.4rem}
+#tarot-panels.fit:not(.compact) .tp-body [style*="font-size:2.2rem"]{font-size:clamp(2.2rem,calc(var(--ch) * .2),3rem)!important}
+#tarot-panels.fit:not(.compact) .tp-body [style*="font-size:1.5rem"]{font-size:clamp(1.5rem,calc(var(--ch) * .13),2rem)!important}
+#tarot-panels.compact .tp-body [style*="font-size:2.2rem"],#tarot-panels.compact .tp-body [style*="font-size:2.4rem"]{font-size:clamp(1.25rem,calc(var(--ch) * .27),2.6rem)!important}
+#tarot-panels.compact .tp-body [style*="font-size:1.5rem"],#tarot-panels.compact .tp-body [style*="font-size:1.4rem"]{font-size:clamp(1rem,calc(var(--ch) * .19),1.8rem)!important}
+#tarot-panels.compact.tiny .tp-body [style*="font-size:2.2rem"],#tarot-panels.compact.tiny .tp-body [style*="font-size:2.4rem"]{font-size:1.3rem!important}
+#tarot-panels.compact.tiny .tp-body [style*="font-size:1.5rem"],#tarot-panels.compact.tiny .tp-body [style*="font-size:1.4rem"]{font-size:1.05rem!important}
+
+/* fill the leftover height (big screens): rows stretch, content centred (V37) */
+#tarot-panels.fit{display:flex;flex-direction:column;gap:6px}
+#tarot-panels.fit:not(.compact){gap:10px}
+#tarot-panels.fit .tp{flex:1 1 auto;margin:0;display:flex;flex-direction:column}
+#tarot-panels.fit .tp-body{flex:1;justify-content:center}
+
+/* wide screens: TAROT uses the whole width, players in columns (V37) */
+body.sf-play #app{max-width:min(1200px,100%)}
+#tarot-panels.fit.cols{display:grid;grid-auto-rows:1fr;gap:10px}
+
+/* safe areas are already added by :root — don't count them twice; no tab bar = no room kept for it (V38) */
+body:not(.has-tabbar) .gctl{padding-bottom:calc(12px + env(safe-area-inset-bottom,0px))!important}
+
+/* live ranking: ordinal text (V41) */
+.tp-rank{flex-shrink:0;font-family:'Barlow Condensed',sans-serif;font-weight:900;font-style:italic;font-size:1.25rem;line-height:1;color:var(--fg3);text-transform:lowercase;letter-spacing:.01em}
+#tarot-panels.compact .tp-rank{font-size:clamp(1.1rem,calc(var(--ch) * .17),1.45rem)}
+#tarot-panels.compact.tiny .tp-rank{font-size:1rem}
+
+/* classics step log (V43) */
+#wr-rnd-splits,#wr-cx-splits{display:none!important}
+.wr-log{display:flex;flex-direction:column;gap:6px;margin-top:14px;text-align:left}
+.wr-log:empty{display:none}
+.wr-log-row{display:grid;grid-template-columns:auto minmax(0,1fr) auto auto;align-items:baseline;gap:10px;padding:10px 14px;border-radius:var(--rs);background:var(--surf);border:1px solid var(--bdr)}
+.wr-log-row .n{font-family:'Barlow Condensed',sans-serif;font-weight:900;font-style:italic;color:var(--fg3);font-size:.95rem;min-width:1.4em}
+.wr-log-row .l{font-weight:700;font-size:.92rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.wr-log-row .s{font-size:.78rem;color:var(--fg3);font-variant-numeric:tabular-nums}
+.wr-log-row .t{font-family:'Barlow Condensed',sans-serif;font-weight:900;font-size:1.25rem;font-variant-numeric:tabular-nums;color:var(--fg)}
+.wr-log-row.rnd .l{color:var(--acc)}
+.wr-log-row.last{border-color:var(--acc);background:var(--acc2)}
+#wr-done .wr-log{margin-top:22px}
+
+/* 12 Days of Christmas (V44) */
+.wod-type-xmas{background:rgba(34,197,94,.16);color:#22c55e}
+.xm-set{padding:14px}
+.xm-row1{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px}
+.xm-stp{margin:0;flex:0 0 auto;min-width:200px}
+.xm-days{display:flex;flex-direction:column;gap:6px}
+.xm-d{display:grid;grid-template-columns:28px minmax(0,1fr) auto;align-items:center;gap:10px}
+.xm-dn{font-family:'Barlow Condensed',sans-serif;font-weight:900;font-style:italic;font-size:1.2rem;color:var(--acc);text-align:center}
+.xm-mv{font-weight:700;font-size:.95rem;padding:10px 12px;border:1px solid var(--bdr);border-radius:var(--rs);background:var(--surf2)}
+.xm-sel{width:100%;margin:0}
+.xm-r{font-size:.8rem;color:var(--fg3);font-variant-numeric:tabular-nums}
+.xm-day{display:flex;align-items:baseline;gap:8px;margin-bottom:10px}
+.xm-day b{font-family:'Barlow Condensed',sans-serif;font-weight:900;font-style:italic;font-size:2.6rem;line-height:1;color:var(--acc)}
+.xm-day span{font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:1.3rem;color:var(--fg3)}
+.xm-day em{margin-left:auto;font-style:normal;font-size:.85rem;color:var(--fg3);font-weight:700}
+.xm-list{display:flex;flex-direction:column;gap:6px}
+.xm-it{display:flex;align-items:baseline;gap:12px;padding:10px 14px;border-radius:var(--rs);background:var(--surf);border:1px solid var(--bdr)}
+.xm-it b{font-family:'Barlow Condensed',sans-serif;font-weight:900;font-size:1.5rem;min-width:2.2em;color:var(--fg2)}
+.xm-it span{font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:1.3rem;flex:1;min-width:0}
+.xm-it em{font-style:normal;font-size:.68rem;font-weight:800;letter-spacing:.1em;color:#0d0d0e;background:var(--acc);border-radius:20px;padding:3px 8px}
+.xm-it.new{border-color:var(--acc);background:var(--acc2)}
+.xm-it.new b{color:var(--acc);font-size:1.9rem}
+.xm-it.new span{font-size:1.6rem}
+
+.xm-hint{font-size:.75rem;color:var(--fg3);margin:-2px 0 10px}
+.xm-mv small{display:block;font-size:.72rem;font-weight:500;color:var(--fg3);margin-top:1px}
+.xm-pick{display:flex;align-items:center;justify-content:space-between;text-align:left;cursor:pointer;color:var(--fg);font-family:inherit;width:100%}
+.xm-pick span{color:var(--fg3);font-size:1.1rem}
+.xm-it span small{display:inline;font-family:'Inter',sans-serif;font-size:.72rem;font-weight:500;color:var(--fg3);margin-left:8px}
+.xm-stp .sb:disabled{opacity:.3}
+
+/* 12 Days run: one compact box that always fits (V46) */
+.xm-list{gap:0!important;background:var(--surf);border:1px solid var(--bdr);border-radius:var(--r);overflow:hidden;--rh:40px}
+.xm-it{border:0!important;border-radius:0!important;background:none!important;padding:0 14px!important;height:var(--rh);align-items:center!important;gap:10px!important;border-top:1px solid var(--bdr)!important}
+.xm-it:first-child{border-top:0!important}
+.xm-it b{font-size:calc(var(--rh) * .48)!important;min-width:2.1em}
+.xm-it span{font-size:calc(var(--rh) * .44)!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.xm-it span small{font-size:max(.62rem,calc(var(--rh) * .26))!important}
+.xm-it.new{background:var(--acc2)!important;height:calc(var(--rh) * 1.35)}
+.xm-it.new b,.xm-it.new span{font-size:calc(var(--rh) * .62)!important}
+.xm-it em{font-size:.6rem!important;padding:2px 7px!important}
+#xm-next{font-size:1.25rem!important}
+
+#wr-active.xm-on #wr-clock{font-size:3.6rem!important;margin:0 0 4px!important;line-height:1}
+#wr-active.xm-on #wr-mvts-btn,#wr-active.xm-on #wr-rnd-row{display:none}
+#wr-active.xm-on #wr-mvts-btn{display:none}
+#wr-active.xm-on>div:has(>#wr-mvts-btn){display:none}
+#wr-active.xm-on .xm-day{margin-bottom:6px}
+#wr-active.xm-on .xm-day b{font-size:2rem}
+#wr-active.xm-on #wr-xmas{margin-bottom:10px!important}
+#wr-active.xm-on #xm-next{margin-top:8px!important;padding:12px 0!important}
+
+.xm-list.two{display:grid!important;grid-template-columns:1fr 1fr;grid-auto-flow:row}
+.xm-list.two .xm-it{padding:0 10px!important}
+.xm-list.two .xm-it.new{grid-column:1/-1}
+.xm-list.two .xm-it:nth-child(2){border-top:1px solid var(--bdr)!important}
+
+/* full-screen HD card reveal (V47) */
+#card-reveal-ol .cr-img{height:min(calc(100dvh - 250px - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px)),calc((100vw - 40px) * 1.458));max-width:calc(100vw - 40px);object-fit:contain}
 </style>
 <script>
 const _ICO={"target": "<circle cx=\"12\" cy=\"12\" r=\"9\"/><circle cx=\"12\" cy=\"12\" r=\"5\"/><circle cx=\"12\" cy=\"12\" r=\"1\" fill=\"currentColor\"/>", "dice": "<rect x=\"4\" y=\"4\" width=\"16\" height=\"16\" rx=\"3.5\"/><circle cx=\"8.6\" cy=\"8.6\" r=\"1.2\" fill=\"currentColor\" stroke=\"none\"/><circle cx=\"12\" cy=\"12\" r=\"1.2\" fill=\"currentColor\" stroke=\"none\"/><circle cx=\"15.4\" cy=\"15.4\" r=\"1.2\" fill=\"currentColor\" stroke=\"none\"/>", "shuffle": "<path d=\"M16 3h5v5M4 20 21 3M21 16v5h-5M15 15l6 6M4 4l5 5\"/>", "repeat": "<path d=\"M17 2l4 4-4 4M3 11v-1a4 4 0 0 1 4-4h14M7 22l-4-4 4-4M21 13v1a4 4 0 0 1-4 4H3\"/>", "timer": "<circle cx=\"12\" cy=\"13\" r=\"8\"/><path d=\"M12 9v4l2.5 2.5M9 2h6\"/>", "again": "<path d=\"M3 12a9 9 0 1 0 3-6.7L3 8M3 3v5h5\"/><path d=\"M12 8v4l3 2\"/>", "zap": "<path d=\"M13 2 4 14h8l-1 8 9-12h-8l1-8z\"/>", "bull": "<circle cx=\"12\" cy=\"12\" r=\"8\"/><path d=\"M12 2v4M12 18v4M2 12h4M18 12h4\"/><circle cx=\"12\" cy=\"12\" r=\"1.6\" fill=\"currentColor\" stroke=\"none\"/>", "ruler": "<path d=\"M3 17 17 3l4 4L7 21z\"/><path d=\"M7 13l2 2M10 10l2 2M13 7l2 2\"/>", "order": "<path d=\"M10 6h11M10 12h11M10 18h11\"/><path d=\"M4 4v4M3 8h2M3.5 14.5c0-1 1-1.5 1.7-1.2.9.4.7 1.4 0 2L3.5 17h2.2\"/>", "rotate": "<path d=\"M21 12a9 9 0 0 1-15.4 6.4L3 16M3 12a9 9 0 0 1 15.4-6.4L21 8\"/><path d=\"M21 3v5h-5M3 21v-5h5\"/>", "deck": "<rect x=\"8\" y=\"3\" width=\"12\" height=\"16\" rx=\"2\"/><path d=\"M5 7v12a2 2 0 0 0 2 2h9\"/>", "deckp": "<rect x=\"5\" y=\"3\" width=\"14\" height=\"18\" rx=\"2\"/><circle cx=\"12\" cy=\"10\" r=\"2.6\"/><path d=\"M8 17c1-2.2 2.4-3.2 4-3.2s3 1 4 3.2\"/>", "heartc": "<rect x=\"5\" y=\"3\" width=\"14\" height=\"18\" rx=\"2\"/><path d=\"M12 16s-3.6-2.2-3.6-4.6a1.9 1.9 0 0 1 3.6-.9 1.9 1.9 0 0 1 3.6.9c0 2.4-3.6 4.6-3.6 4.6z\"/>", "kb": "<path d=\"M8.5 10V7.5a3.5 3.5 0 0 1 7 0V10\"/><path d=\"M7.3 20a6.5 6.5 0 1 1 9.4 0z\"/>", "flag": "<path d=\"M5 21V4M5 4h11l-2 4 2 4H5\"/>", "alert": "<path d=\"M12 3 2 20h20z\"/><path d=\"M12 9.5v4.5M12 17h.01\"/>", "hat": "<path d=\"M5 20h14M5.5 20v-2.5h13V20\"/><path d=\"M6 17.5C6 12 4.5 8.5 2.5 8c2.5-2 6.5 1 8 6\"/><path d=\"M18 17.5c0-5.5 1.5-9 3.5-9.5-2.5-2-6.5 1-8 6\"/><path d=\"M10 17.5c0-6 .8-10 2-13 1.2 3 2 7 2 13\"/><circle cx=\"2.5\" cy=\"9.5\" r=\"1.2\"/><circle cx=\"21.5\" cy=\"9.5\" r=\"1.2\"/><circle cx=\"12\" cy=\"3.2\" r=\"1.2\"/>", "pencil": "<path d=\"M12 20h9\"/><path d=\"M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z\"/>", "pad": "<path d=\"M6 11h4M8 9v4\"/><circle cx=\"15.5\" cy=\"12\" r=\".8\" fill=\"currentColor\"/><circle cx=\"18\" cy=\"10\" r=\".8\" fill=\"currentColor\"/><path d=\"M17.3 5H6.7a4 4 0 0 0-4 3.6L2 15a3 3 0 0 0 5.5 1.8L9 15h6l1.5 1.8A3 3 0 0 0 22 15l-.7-6.4a4 4 0 0 0-4-3.6z\"/>", "trophy": "<path d=\"M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0zM17 5h3v2a3 3 0 0 1-3 3M7 5H4v2a3 3 0 0 0 3 3\"/>", "hour": "<path d=\"M5 3h14M5 21h14\"/><path d=\"M7 3v2.5c0 2.6 2 4.3 5 6.5-3 2.2-5 3.9-5 6.5V21M17 3v2.5c0 2.6-2 4.3-5 6.5 3 2.2 5 3.9 5 6.5V21\"/><path d=\"M9.5 18.5c.8-1.2 1.6-1.8 2.5-2.2.9.4 1.7 1 2.5 2.2z\" fill=\"currentColor\"/><path d=\"M10 7h4\"/>", "interval": "<circle cx=\"12\" cy=\"13\" r=\"8\"/><path d=\"M12 9v4h4M9 2h6\"/><path d=\"M20 5l1.5-1.5\"/>", "save": "<path d=\"M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z\"/><path d=\"M17 21v-8H7v8M7 3v5h8\"/>", "folder": "<path d=\"M3 19V6a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v2\"/><path d=\"M3 19l3-8h16l-3 8z\"/>", "down": "<path d=\"M12 3v12M7 10l5 5 5-5M4 21h16\"/>", "up": "<path d=\"M12 15V3M7 8l5-5 5 5M4 21h16\"/>", "rules": "<rect x=\"5\" y=\"4\" width=\"14\" height=\"17\" rx=\"2\"/><path d=\"M9 4V3h6v1M9 10h6M9 14h6M9 18h3\"/>", "sun": "<circle cx=\"12\" cy=\"12\" r=\"4\"/><path d=\"M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4\"/>", "moon": "<path d=\"M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z\"/>", "camera": "<path d=\"M3 8a2 2 0 0 1 2-2h2l2-2h6l2 2h2a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z\"/><circle cx=\"12\" cy=\"13\" r=\"3.5\"/>", "row": "<path d=\"M3 20h18\"/><circle cx=\"8\" cy=\"6\" r=\"2\"/><path d=\"M9 9l2 6 5-3 3 4M9.5 10l8 .5\"/>"};
@@ -1091,6 +1235,12 @@ try{var _h=document.documentElement;_h.lang='en';_h.setAttribute('translate','no
       <button class="btn bp" style="width:100%;font-size:1.1rem;padding:14px 0" onclick="wodNextRound()">Next round →</button>
       <div id="wr-rnd-splits" style="margin-top:12px;text-align:left"></div>
     </div>
+    <!-- 12 Days of Christmas -->
+    <div id="wr-xmas" style="display:none;margin-bottom:16px;text-align:left">
+      <div class="xm-day"><b id="xm-day-n">DAY 1</b><span id="xm-day-of">/ 12</span><em id="xm-day-reps"></em></div>
+      <div id="xm-list" class="xm-list"></div>
+      <button id="xm-next" class="btn bp" style="width:100%;font-size:1.1rem;padding:14px 0;margin-top:12px" onclick="xmNextDay()">Day done →</button>
+    </div>
     <!-- Complex WOD block-by-block -->
     <div id="wr-complex" style="display:none">
       <div id="wr-cx-progress" style="font-size:.8rem;color:var(--fg3);margin-bottom:4px;text-align:center"></div>
@@ -1105,6 +1255,7 @@ try{var _h=document.documentElement;_h.lang='en';_h.setAttribute('translate','no
       <button id="wr-toggle-btn" class="btn bp" style="flex:3;font-size:1rem" onclick="wodToggle()">Pause</button>
       <button class="btn bg" style="flex:2;font-size:.9rem" onclick="wodFinish()">Finish</button>
     </div>
+    <div id="wr-log" class="wr-log"></div>
   </div>
 
   <!-- DONE -->
@@ -1113,6 +1264,7 @@ try{var _h=document.documentElement;_h.lang='en';_h.setAttribute('translate','no
     <div id="wr-done-label" style="font-family:'Barlow Condensed',sans-serif;font-weight:900;font-size:1.2rem;text-transform:uppercase;letter-spacing:.06em;color:var(--fg3)"></div>
     <div id="wr-done-time" class="wr-clock" style="color:var(--acc);margin:4px 0"></div>
     <div id="wr-done-rnd" style="font-size:.88rem;color:var(--fg2)"></div>
+    <div id="wr-done-log" class="wr-log"></div>
     <div style="display:flex;gap:12px;margin-top:28px">
       <button class="btn bg" style="flex:1" onclick="go('s-wods')">‹ Back</button>
       <button class="btn bp" style="flex:1" onclick="startWod()">Restart</button>
@@ -1266,6 +1418,13 @@ try{var _h=document.documentElement;_h.lang='en';_h.setAttribute('translate','no
         <div><div class="sv" id="tduv">20</div><div style="text-align:center;font-size:.7rem;color:var(--fg3);margin-top:2px;">minutes</div></div>
         <button class="sb" id="tdurbp" onclick="chTarotDur(5)">+</button>
       </div>
+    </div>
+  </div>
+  <div class="cfg-sec">
+    <div class="slbl">Live ranking</div>
+    <div class="trow">
+      <div class="ti"><div class="tn"><svg class="ic ico" viewBox="0 0 24 24"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0zM17 5h3v2a3 3 0 0 1-3 3M7 5H4v2a3 3 0 0 0 3 3"/></svg>Sort players by score</div><div class="td">The leader moves to the top during the game</div></div>
+      <button class="tsw" id="tsw-autorank" onclick="togTarotAutoRank()"></button>
     </div>
   </div>
   <div class="cfg-sec">
@@ -1976,7 +2135,8 @@ try{var _h=document.documentElement;_h.lang='en';_h.setAttribute('translate','no
 const MVTS=['Squats','Burpees','Pull-ups','Push-ups','Box Jumps',
   'Double-unders','Sit-ups','Lunges','Wall Balls','Ring Rows',
   'Dips','Jump Squats','V-ups','Toes to Bar','Mountain Climbers','Burpees Box Jump',
-  'Thrusters','Deadlifts','Clean & Jerk','Push Jerk','Front Squat','Back Squats','Deadlift High Pull',
+  'Knees to Elbows',
+  'Thrusters','Deadlifts','Squat Clean','Clean & Jerk','Push Jerk','Front Squat','Back Squats','Deadlift High Pull',
   'DB Snatch','DB Cleans','DB Push Press','DB Squats','Devil Press','Man Maker',
   'Kettlebell Swings','KB Squats','KB Deadlift','KB Deadlift High Pull',
   'Plate Overhead Lunges','Plate Squat','Plate Ground to Overhead','Plate Deadlift','Plate Clean','Plate Push Press','Plate Hammer',
@@ -1998,7 +2158,7 @@ const MVT_CATS={
   'Squats':'Bodyweight','Burpees':'Bodyweight','Push-ups':'Bodyweight',
   'Box Jumps':'Bodyweight','Double-unders':'Bodyweight','Sit-ups':'Bodyweight',
   'Lunges':'Bodyweight','Wall Balls':'Bodyweight','Mountain Climbers':'Bodyweight',
-  'Pull-ups':'Bodyweight','Toes to Bar':'Bodyweight',
+  'Pull-ups':'Bodyweight','Toes to Bar':'Bodyweight','Knees to Elbows':'Bodyweight','Squat Clean':'Barbell',
   'Ring Rows':'Bodyweight','Dips':'Bodyweight','Jump Squats':'Bodyweight',
   'V-ups':'Bodyweight','Burpees Box Jump':'Bodyweight',
   'Thrusters':'Barbell','Deadlifts':'Barbell','Clean & Jerk':'Barbell','Push Jerk':'Barbell',
@@ -4182,7 +4342,7 @@ let GT = {
   variant:'shared', numDecks:1, deckType:'classic',
   mvtMap:{h:'',d:'',c:'',s:'',t:''},
   penaltyMode:false, penaltyCount:3, penaltyMvt:'Run', penaltyQty:{}, penaltyText:'',
-  gameMode:'cards', timeDuration:20, selfie:false,
+  gameMode:'cards', timeDuration:20, selfie:false, autoRank:false,
   // runtime
   sharedDeck:[], pDecks:[],
   pReps:[], pBouts:[], pCard:[], pExcuse:[], pDone:[],
@@ -4468,6 +4628,7 @@ const CARD_IMAGES_CROSSFIT={
 };
 
 function getPenaltyImg(card){
+  if(HD_ON){const L=JOKER_HD[GT.deckType==='crossfit'?'crossfit':'classic'];return L[(card.imgIdx||0)%L.length];}
   if(!JOKER_IMAGES||!JOKER_IMAGES.length) return null;
   return JOKER_IMAGES[(card.imgIdx||0)%JOKER_IMAGES.length];
 }
@@ -4696,6 +4857,7 @@ function openTarotCfg(){
 }
 function initTarotCfg(){
   document.getElementById('tsw-selfie')?.classList.toggle('on',!!GT.selfie);
+  document.getElementById('tsw-autorank')?.classList.toggle('on',!!GT.autoRank);
   updateTarotVariantUI();
   updateTarotGameModeUI();
   updateTarotDeckTypeUI();
@@ -5055,6 +5217,7 @@ function launchTarot(){
   _tarotCdRunning=false;GT.paused=false;document.getElementById('tarot-pause-ovl')?.remove();
   buildTarotPlayScreen();
   _updTarotStartBtn();
+  [60,300,900].forEach(t=>setTimeout(_tarotFit,t));
   // Timer starts on first card flip, not here
 }
 
@@ -5069,6 +5232,7 @@ function buildTarotPlayScreen(){
   if(!el) return;
   el.innerHTML='';
   GT.players.forEach((_,pi)=>renderTarotPanel(pi));
+  requestAnimationFrame(_tarotFit);
   // Hide end banner on new game
   const b=document.getElementById('tarot-end-banner');
   if(b) b.hidden=true;
@@ -5129,12 +5293,33 @@ function showCardReveal(card,pi){
   const bgStyle=isPenalty?'background:rgba(140,10,10,.95)':isExcuse?'background:rgba(20,140,60,.95)':'background:rgba(0,0,0,.9)';
   const ol=document.createElement('div');
   ol.id='card-reveal-ol';
-  ol.innerHTML=`<div style="animation:cardRevealAnim .5s cubic-bezier(.34,1.56,.64,1);display:flex;flex-direction:column;align-items:center;text-align:center;max-width:340px;width:100%">${imgSrc?`<img src="${imgSrc}" style="height:min(55vh,300px);width:auto;border-radius:16px;box-shadow:0 30px 80px rgba(0,0,0,.8),0 0 0 2px rgba(255,255,255,.12),0 0 60px rgba(168,85,247,.2)">`:''}${info}${GT.players.length>1?`<div style="color:rgba(255,255,255,.75);font-size:1.3rem;margin-top:12px;font-weight:800;letter-spacing:.02em">${pName}</div>`:''}<div style="color:rgba(255,255,255,.3);font-size:.72rem;margin-top:14px;letter-spacing:.05em">Tap to continue →</div></div>`;
+  ol.innerHTML=`<div style="animation:cardRevealAnim .5s cubic-bezier(.34,1.56,.64,1);display:flex;flex-direction:column;align-items:center;text-align:center;width:100%">${imgSrc?`<img src="${imgSrc}" class="cr-img" style="width:auto;border-radius:16px;box-shadow:0 30px 80px rgba(0,0,0,.8),0 0 0 2px rgba(255,255,255,.12),0 0 60px rgba(168,85,247,.2)">`:''}${info}${GT.players.length>1?`<div style="color:rgba(255,255,255,.75);font-size:1.3rem;margin-top:12px;font-weight:800;letter-spacing:.02em">${pName}</div>`:''}<div style="color:rgba(255,255,255,.3);font-size:.72rem;margin-top:14px;letter-spacing:.05em">Tap to continue →</div></div>`;
   ol.style.cssText+=`;${bgStyle}`;
   ol.onclick=()=>{ol.style.animation='cardRevealOut .17s ease-in forwards';setTimeout(()=>ol.remove(),150);};
   document.body.appendChild(ol);
 }
+let _tfRaf=0;function _tarotFitSoon(){if(_tfRaf)return;_tfRaf=requestAnimationFrame(()=>{_tfRaf=0;try{_tarotReorder();}catch(e){}try{_tarotFit();}catch(e){}});}
+function _ord(n){const v=n%100;return n+((v>=11&&v<=13)?'th':({1:'st',2:'nd',3:'rd'}[n%10]||'th'));}
+function togTarotAutoRank(){GT.autoRank=!GT.autoRank;document.getElementById('tsw-autorank')?.classList.toggle('on',GT.autoRank);}
+function _tarotReorder(){
+  const el=document.getElementById('tarot-panels');if(!el)return;
+  const kids=[...el.children].filter(k=>/^tp-\d+$/.test(k.id));
+  const idx=k=>+k.id.slice(3);
+  kids.forEach(k=>{const b=k.querySelector('.tp-rank');if(!b)return;const r=1+GT.pReps.filter(x=>x>GT.pReps[idx(k)]).length;const t=_ord(r);if(b.textContent!==t)b.textContent=t;});
+  let want;
+  if(GT.autoRank) want=[...kids].sort((a,b)=>(GT.pReps[idx(b)]-GT.pReps[idx(a)])||(kids.indexOf(a)-kids.indexOf(b)));
+  else want=[...kids].sort((a,b)=>idx(a)-idx(b));
+  if(want.every((k,i)=>k===kids[i]))return;
+  // FLIP animation: rows glide to their new place
+  const before=new Map(kids.map(k=>[k,k.getBoundingClientRect().top]));
+  want.forEach(k=>el.appendChild(k));
+  want.forEach(k=>{const d=before.get(k)-k.getBoundingClientRect().top;if(!d)return;
+    k.style.transition='none';k.style.transform=`translateY(${d}px)`;
+    requestAnimationFrame(()=>{k.style.transition='transform .45s cubic-bezier(.22,1,.36,1)';k.style.transform='';});
+    setTimeout(()=>{k.style.transition='';},500);});
+}
 function renderTarotPanel(pi){
+  _tarotFitSoon();
   const panelsEl=document.getElementById('tarot-panels');
   if(!panelsEl) return;
   let panel=document.getElementById('tp-'+pi);
@@ -5211,12 +5396,14 @@ function renderTarotPanel(pi){
   }
 
   let badges='';
-  if(hasExcuse) badges+='<span title="Excuse available" style="color:#9B59B6;font-size:.85rem">🃏</span>';
+  const nJk=((GT.pPenCount&&GT.pPenCount[pi])||0)+(card&&card.type==='penalty'?1:0);
+  for(let k=0;k<nJk;k++) badges+='<i class="tp-dot red" title="Joker"></i>';
+  if(hasExcuse) badges+='<i class="tp-dot grn" title="Excuse available"></i>';
 
   panel.innerHTML=`
     <div class="tp-head">${avHtml}
-      <div class="tp-name">${name}</div>
-      <div style="display:flex;align-items:center;gap:4px">${badges}</div>
+      ${GT.players.length>1?`<div class="tp-rank">${_ord(1+GT.pReps.filter(r=>r>reps).length)}</div>`:''}<div class="tp-name">${name}</div>
+      <div class="tp-dots">${badges}</div>
       <div style="margin-left:auto;text-align:right;white-space:nowrap;line-height:1.3">
         <div class="tp-reps-big">${reps} <span style="font-size:.68rem;font-weight:600;color:var(--fg2)">reps</span></div>
         <div style="font-size:.68rem;color:var(--fg3)">${drawn} card${drawn!==1?'s':''}</div>
@@ -5736,7 +5923,7 @@ function doTarotSave(){
     mvtMap:{...GT.mvtMap},
     penaltyMode:GT.penaltyMode, penaltyCount:GT.penaltyCount, penaltyMvt:GT.penaltyMvt,
     penaltyQty:{...(GT.penaltyQty||{})}, penaltyText:GT.penaltyText||'',
-    gameMode:GT.gameMode, timeDuration:GT.timeDuration, selfie:!!GT.selfie,
+    gameMode:GT.gameMode, timeDuration:GT.timeDuration, selfie:!!GT.selfie, autoRank:!!GT.autoRank,
     np:HUB_SEL.length,
     playerIds:[...HUB_SEL],
     playerObjects:ROSTER.filter(r=>HUB_SEL.includes(r.id)).map(r=>({...r})),
@@ -5807,6 +5994,7 @@ function applyTarotPreset(id){
   GT.gameMode=p.gameMode||'cards';
   GT.timeDuration=p.timeDuration||20;
   GT.selfie=!!p.selfie;
+  GT.autoRank=!!p.autoRank;
   GT.presetName=p.name||'';
   // Players (recreate any that no longer exist in the roster)
   let missing=0;
@@ -6214,6 +6402,8 @@ function renderTmRun(){
 // ══════════════════════════════════════════════════════════════
 
 const WODS_LIB = [
+  {id:'xmas', name:'12 Days of Christmas', type:'fortime', xmas:true, guided:false,
+   movements:[{reps:1,name:'Deadlifts',rx:'100 / 70 kg'},{reps:2,name:'Box Jumps',rx:'60 / 50 cm'},{reps:3,name:'Squat Clean',rx:'60 / 40 kg'},{reps:4,name:'Pull-ups',rx:''},{reps:5,name:'Thrusters',rx:'43 / 29 kg'},{reps:6,name:'Burpees',rx:''},{reps:7,name:'Knees to Elbows',rx:''},{reps:8,name:'Kettlebell Swings',rx:'24 / 16 kg'},{reps:9,name:'Lunges',rx:''},{reps:10,name:'Push-ups',rx:''},{reps:11,name:'Wall Balls',rx:'9 / 6 kg'},{reps:12,name:'Double-unders',rx:''}]},
   {id:'fran', name:'Fran', type:'fortime', guided:true,
    movements:[
      {reps:21,name:'Thrusters',rx:'43 kg / 29 kg'},
@@ -6517,6 +6707,7 @@ function startWod(){
   WD.amrapRounds=0;
   WD.roundSplits=[];
   WD.elapsedMs=0;
+  WD.log=[];_wodRenderLog();
   if(w.type==='amrap'||w.type==='emom'){
     WD.remMs=w.durationMs||20*60*1000;
   }
@@ -6741,6 +6932,7 @@ function wodNextRound(){
   const prevTotal=WD.roundSplits.reduce((a,s)=>a+s,0);
   const roundMs=WD.elapsedMs-prevTotal;
   WD.roundSplits.push(roundMs);
+  _wodLog('Round '+WD.round,true);
   WD.round++;
   if(w.type==='rounds'&&WD.roundSplits.length>=(w.rounds||3)){
     _wodDone(false);return;
@@ -6765,6 +6957,7 @@ function _wodRenderSplits(){
 function wodAdvance(){
   const w=WD.sel; if(!w||w.type==='emom')return;
   const mvts=w.movements;
+  {const m=mvts[WD.stepIdx];if(m)_wodLog((m.reps?m.reps+'× ':'')+(m.name||'Movement')+(w.type==='rounds'?` · R${WD.round}`:''));}
   if(w.type==='rounds'){
     WD.stepIdx++;
     if(WD.stepIdx>=mvts.length){
@@ -6801,7 +6994,10 @@ function wodToggle(){
 }
 
 function wodAmrapRnd(d){
+  const before=WD.amrapRounds;
   WD.amrapRounds=Math.max(0,WD.amrapRounds+d);
+  if(WD.amrapRounds>before)_wodLog('Round '+WD.amrapRounds,true);
+  else if(WD.amrapRounds<before){const i=(WD.log||[]).map(e=>e.round).lastIndexOf(true);if(i>=0){WD.log.splice(i,1);_wodRecalcLog();}}
   const an=document.getElementById('wr-amrap-n');
   if(an) an.textContent=WD.amrapRounds;
 }
@@ -6867,6 +7063,7 @@ function wodToggleMvts(){
   }
   if(rndEl){
     if(w.type==='amrap') rndEl.textContent=`${WD.amrapRounds} round${WD.amrapRounds>1?'s':''} completed`;
+    else if((w.type==='rounds'||w.type==='complex')&&WD.log&&WD.log.length){rndEl.textContent='';}
     else if(w.type==='rounds'){
       rndEl.style.marginTop='12px';
       rndEl.innerHTML=WD.roundSplits.map((ms,i)=>`<div style="display:flex;justify-content:space-between;align-items:center;padding:9px 14px;border-radius:var(--rs);background:var(--surf);border:1px solid var(--bdr);margin-bottom:6px;font-size:.88rem"><span style="color:var(--fg3)">Round ${i+1}</span><span style="font-weight:700;font-variant-numeric:tabular-nums;font-family:'Barlow Condensed',sans-serif;font-size:1rem">${fmtMs(ms)}</span></div>`).join('');
@@ -6885,6 +7082,7 @@ function cxNextBlock(){
   const blkElapsed=WD.elapsedMs-(WD.cxBlockStart||0);
   const blk=w.blocks&&w.blocks[WD.cxIdx];
   WD.cxSplits.push({name:blk&&blk.name||('Bloc '+(WD.cxIdx+1)),type:blk&&blk.type,ms:blkElapsed});
+  _wodLog(blk&&blk.name||('Bloc '+(WD.cxIdx+1)),true);
   WD.cxIdx++;
   if(WD.cxIdx>=(w.blocks&&w.blocks.length||0)){_wodDone(false);return;}
   WD.cxBlockStart=WD.elapsedMs;
@@ -7761,6 +7959,182 @@ async function selfieSaveFilm(){
   if(btn){btn.disabled=false;btn.textContent='Film (video)';}
   if(await _sfShareFiles([file],'Tarot WOD film'))document.getElementById('sf-save')?.remove();
 }
+
+// ── TAROT multi-player: always fit on one screen (V34) ──
+function _tarotFit(){
+  const el=document.getElementById('tarot-panels');if(!el||!GT.players)return;
+  const n=GT.players.length;
+  const scr=document.getElementById('s-tarot-play');if(!scr||!scr.classList.contains('on'))return;
+  const ctl=scr.querySelector('.gctl');const ctlOn=!!ctl&&getComputedStyle(ctl).display!=='none'&&ctl.getBoundingClientRect().height>0;
+  const ctlTop=()=>{const bs=[...ctl.querySelectorAll('button')].filter(x=>x.offsetWidth);return bs.length?Math.min(...bs.map(x=>x.getBoundingClientRect().top)):ctl.getBoundingClientRect().top;};
+  scr.style.paddingBottom='0px';
+  const below=Math.max(0,document.documentElement.scrollHeight-(el.getBoundingClientRect().bottom+window.scrollY));
+  scr.style.paddingBottom=ctlOn?Math.max(0,window.innerHeight-(ctlTop()-8)-below)+'px':'';
+  el.classList.add('fit');el.classList.toggle('compact',n>=3);
+  const limit=()=>ctlOn?ctlTop()-8:window.innerHeight-130;
+  const set=ch=>{el.style.setProperty('--ch',ch+'px');el.classList.toggle('tiny',n>=3&&ch<52);};
+  el.querySelectorAll('.tp').forEach(tp=>{const h=tp.querySelector('.tp-head');if(h)tp.style.setProperty('--hw',(h.offsetWidth+14)+'px');});
+  const ok=()=>el.getBoundingClientRect().bottom<=limit()+1;
+  // largest card height that still fits (fills the screen)
+  el.style.minHeight='';
+  const pw=el.getBoundingClientRect().width;
+  // wide screens (tablet, computer): several columns of players
+  const cols=Math.max(1,Math.min(n,3,Math.floor(pw/360)));
+  el.style.gridTemplateColumns=cols>1?`repeat(${cols},minmax(0,1fr))`:'';
+  el.classList.toggle('cols',cols>1);
+  const rows=Math.ceil(n/cols);
+  // card width may take ~42% of a row (more when 1-2 rows), the info text needs the rest
+  let lo=30,hi=Math.max(60,Math.floor((pw/cols)*(rows<=2?.42:.34)/.686));
+  const stretch=()=>{const h=Math.floor(limit()-el.getBoundingClientRect().top);if(h>0)el.style.minHeight=h+'px';};
+  set(hi);if(ok()){stretch();return;}
+  set(lo);
+  if(!ok()&&n<3){el.classList.add('compact');}
+  while(hi-lo>2){const mid=(lo+hi)>>1;set(mid);if(ok())lo=mid;else hi=mid;}
+  set(lo);stretch();
+}
+window.addEventListener('resize',()=>{try{_tarotFit();}catch(e){}});
+
+// ── Classics: step log under the buttons, newest on top (V43) ──
+function _wodLog(label,round){
+  if(!WD.log)WD.log=[];
+  const t=WD.elapsedMs||0;
+  const prev=WD.log.length?WD.log[WD.log.length-1].t:0;
+  WD.log.push({label,t,split:Math.max(0,t-prev),round:!!round});
+  _wodRenderLog();
+}
+function _wodRecalcLog(){let p=0;(WD.log||[]).forEach(e=>{e.split=Math.max(0,e.t-p);p=e.t;});_wodRenderLog();}
+function _wodRenderLog(){
+  const L=WD.log||[];
+  const html=L.length?L.map((e,i)=>({e,i})).reverse().map(({e,i})=>`<div class="wr-log-row${i===L.length-1?' last':''}${e.round?' rnd':''}"><span class="n">${i+1}</span><span class="l">${e.label}</span><span class="s">+${fmtMs(e.split)}</span><span class="t">${fmtMs(e.t)}</span></div>`).join(''):'';
+  ['wr-log','wr-done-log'].forEach(id=>{const el=document.getElementById(id);if(el)el.innerHTML=html;});
+}
+
+// ── 12 Days of Christmas (V45) ──
+const XM_OFFICIAL=[{name:'Deadlifts',rx:'100 / 70 kg'},{name:'Box Jumps',rx:'60 / 50 cm'},{name:'Squat Clean',rx:'60 / 40 kg'},{name:'Pull-ups',rx:''},{name:'Thrusters',rx:'43 / 29 kg'},{name:'Burpees',rx:''},{name:'Knees to Elbows',rx:''},{name:'Kettlebell Swings',rx:'24 / 16 kg'},{name:'Lunges',rx:''},{name:'Push-ups',rx:''},{name:'Wall Balls',rx:'9 / 6 kg'},{name:'Double-unders',rx:''}];
+const XM_CLASSIC=XM_OFFICIAL.map(m=>m.name);
+const XM_MAX_CUSTOM=24;
+let XM=(()=>{try{const o=JSON.parse(localStorage.getItem('wh_xmas2')||'null');if(o&&o.mvts)return o;}catch(e){}return {days:12,src:'classic',mvts:XM_CLASSIC.slice(),custom:false};})();
+function _xmSave(){try{localStorage.setItem('wh_xmas2',JSON.stringify(XM));}catch(e){}}
+function _xmFill(n){
+  // grow the custom list beyond 12 with movements not used yet
+  const pool=(typeof POOL!=='undefined'?POOL:[]).filter(m=>!CARDIO_MVTS.includes(m));
+  const all=MVTS.filter(m=>!CARDIO_MVTS.includes(m));
+  const src=pool.filter(m=>!XM.mvts.includes(m)).length?pool:all;
+  while(XM.mvts.length<n){const free=src.filter(m=>!XM.mvts.includes(m));XM.mvts.push((free.length?free:src)[Math.floor(Math.random()*(free.length?free.length:src.length))]);}
+}
+function _xmList(){return XM.src==='classic'?XM_CLASSIC.slice(0,Math.min(12,XM.days)):XM.mvts.slice(0,XM.days);}
+function _xmRx(name,i){return XM.src==='classic'?(XM_OFFICIAL[i]&&XM_OFFICIAL[i].rx)||'':'';}
+function _xmTotal(n){return n*(n+1)*(n+2)/6;}
+function _xmApply(){const w=WODS_LIB.find(x=>x.xmas);if(!w)return;const L=_xmList();w.movements=L.map((m,i)=>({reps:i+1,name:m,rx:_xmRx(m,i)}));w.name=L.length+' Days of Christmas';}
+function _xmPreview(){
+  const c=document.getElementById('wr-prev-mvts');if(!c)return;
+  const L=_xmList(),n=L.length,max=XM.src==='classic'?12:XM_MAX_CUSTOM;
+  c.innerHTML=`<div class="xm-set">
+    <div class="xm-row1"><div class="slbl" style="margin:0">Days</div>
+      <div class="stp xm-stp"><button class="sb" onclick="xmDays(-1)"${n<=3?' disabled':''}>−</button><div><div class="sv">${n}</div><div style="text-align:center;font-size:.7rem;color:var(--fg3)">${_xmTotal(n)} reps</div></div><button class="sb" onclick="xmDays(1)"${n>=max?' disabled':''}>+</button></div></div>
+    <div class="slbl">Movements</div>
+    <div class="tab-row xm-src">${[['classic','Classic'],['custom','Custom'],['random','Random']].map(([k,l])=>`<button class="tab${XM.src===k?' sel':''}" onclick="xmSrc('${k}')">${l}</button>`).join('')}</div>
+    ${XM.src==='random'?`<button class="rnd-big" style="margin:4px 0 10px" onclick="xmShuffle()">${ICO('dice')}Shuffle</button>`:''}
+    ${XM.src==='classic'?'<div class="xm-hint">Official 12 Days of Christmas · Rx weights men / women</div>':XM.src==='custom'?`<div class="xm-hint">Tap a day to change its movement · up to ${XM_MAX_CUSTOM} days</div>`:''}
+    <div class="xm-days">${L.map((m,i)=>`<div class="xm-d"><span class="xm-dn">${i+1}</span>${XM.src==='classic'?`<span class="xm-mv">${m}${_xmRx(m,i)?`<small>${_xmRx(m,i)}</small>`:''}</span>`:`<button class="xm-mv xm-pick" onclick="xmPick(${i})"${MVT_CATS[m]?` style="border-left:4px solid ${MVT_CAT_COLORS[MVT_CATS[m]]}"`:''}>${m}<span>›</span></button>`}<span class="xm-r">${i+1}×</span></div>`).join('')}</div>
+  </div>`;
+}
+function xmDays(d){const max=XM.src==='classic'?12:XM_MAX_CUSTOM;XM.days=Math.max(3,Math.min(max,_xmList().length+d));if(XM.src!=='classic')_xmFill(XM.days);_xmSave();_xmApply();_xmTitle();_xmPreview();}
+function xmSrc(k){
+  if(k==='custom'&&!XM.custom){XM.mvts=XM_CLASSIC.slice();XM.custom=true;} // first time: start from the official list
+  if(k==='classic')XM.days=Math.min(12,XM.days);
+  XM.src=k;if(k==='random')xmShuffle(true);else if(k==='custom')_xmFill(XM.days);
+  _xmSave();_xmApply();_xmTitle();_xmPreview();
+}
+function xmShuffle(silent){
+  let base=((typeof POOL!=='undefined'&&POOL.length>=XM.days)?POOL:MVTS).filter(m=>!CARDIO_MVTS.includes(m));
+  base=base.slice();for(let i=base.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[base[i],base[j]]=[base[j],base[i]];}
+  const pick=base.slice(0,XM.days);while(pick.length<XM.days)pick.push(base[pick.length%base.length]);
+  XM.mvts=pick;XM.src='random';_xmSave();_xmApply();if(!silent)_xmPreview();
+}
+let _xmPickIdx=-1;
+function xmPick(i){
+  _xmPickIdx=i;
+  const t=document.getElementById('tarot-mvt-modal-title');if(t)t.textContent='Day '+(i+1)+' · '+(i+1)+' reps';
+  const ctx=document.getElementById('tarot-mvt-modal-ctx');if(ctx)ctx.innerHTML='';
+  const list=document.getElementById('tarot-mvt-modal-list');if(!list)return;
+  list.innerHTML='';
+  const src=MVTS;
+  const catOrder=['Bodyweight','Barbell','Dumbbell','Kettlebell','Plate'];
+  const cats=[...new Set(src.map(m=>MVT_CATS[m]).filter(Boolean))];
+  catOrder.filter(k=>cats.includes(k)).forEach(k=>{
+    const col=MVT_CAT_COLORS[k]||'var(--fg3)';const def=MVT_CAT_DEFS.find(d=>d.k===k);
+    const sep=document.createElement('div');sep.style.cssText=`font-size:.68rem;font-weight:800;text-transform:uppercase;letter-spacing:.1em;color:${col};padding:8px 2px 3px`;sep.textContent=def?def.l:k;list.appendChild(sep);
+    src.filter(m=>MVT_CATS[m]===k).forEach(m=>{
+      const sel=XM.mvts[i]===m;const used=XM.mvts.slice(0,XM.days).map((v,j)=>v===m?j+1:0).filter(Boolean);
+      const b=document.createElement('button');
+      b.style.cssText='width:100%;text-align:left;display:flex;align-items:center;gap:10px;background:'+(sel?col+'18':'var(--surf)')+';border:1.5px solid '+(sel?col:'var(--bdr)')+';border-radius:var(--rs);padding:12px 14px;margin-bottom:6px;color:var(--fg);font-size:.95rem;font-weight:600;cursor:pointer';
+      b.innerHTML=`<span style="flex:1">${m}</span>${used.length?`<span style="font-size:.7rem;font-weight:700;color:${col};background:${col}22;border:1px solid ${col}55;border-radius:10px;padding:1px 7px">day ${used.join(', ')}</span>`:''}`;
+      b.onclick=()=>{XM.mvts[_xmPickIdx]=m;XM.src='custom';XM.custom=true;_xmSave();_xmApply();closeTarotMvtModal();_xmPreview();};
+      list.appendChild(b);
+    });
+  });
+  document.getElementById('tarot-mvt-modal')?.classList.remove('h');
+}
+function _xmTitle(){const t=document.getElementById('wr-title');if(t&&WD.sel&&WD.sel.xmas)t.textContent=WD.sel.name;}
+function _xmRenderRun(){
+  const w=WD.sel;if(!w||!w.xmas)return;
+  ['wr-guided','wr-simple','wr-amrap-ctr','wr-rounds-ctr','wr-complex'].forEach(id=>{const e=document.getElementById(id);if(e)e.style.display='none';});
+  const p=document.getElementById('wr-xmas');if(!p)return;p.style.display='';
+  document.getElementById('wr-active')?.classList.add('xm-on');
+  const N=w.movements.length,d=Math.min(WD.xDay||1,N);
+  if(p.dataset.d==String(d))return;p.dataset.d=d;
+  document.getElementById('xm-day-n').textContent='DAY '+d;
+  document.getElementById('xm-day-of').textContent='/ '+N;
+  document.getElementById('xm-day-reps').textContent=(d*(d+1)/2)+' reps';
+  document.getElementById('xm-list').innerHTML=w.movements.slice(0,d).map((m,i)=>({m,i})).reverse().map(({m,i})=>`<div class="xm-it${i===d-1?' new':''}"><b>${i+1}×</b><span>${m.name}${m.rx?`<small>${m.rx}</small>`:''}</span>${i===d-1?'<em>NEW</em>':''}</div>`).join('');
+  document.getElementById('xm-next').textContent=d>=N?'FINISH':'NEXT';
+  requestAnimationFrame(_xmFitList);
+}
+function _xmFitList(){
+  const l=document.getElementById('xm-list');if(!l||!l.children.length)return;
+  const tg=document.getElementById('wr-toggle-btn');if(!tg||!tg.offsetParent)return;
+  const ok=()=>tg.getBoundingClientRect().bottom<=window.innerHeight-10;
+  const set=v=>l.style.setProperty('--rh',v+'px');
+  const fit=()=>{let lo=13,hi=46;set(hi);if(ok())return hi;while(hi-lo>1){const m=(lo+hi)>>1;set(m);if(ok())lo=m;else hi=m;}set(lo);return lo;};
+  l.classList.remove('two');
+  // too small on one column with many days → two columns
+  if(fit()<21&&l.children.length>=10){l.classList.add('two');fit();}
+}
+window.addEventListener('resize',()=>{try{_xmFitList();}catch(e){}});
+function xmNextDay(){
+  const w=WD.sel;if(!w||!w.xmas||WD.state==='done')return;
+  const N=w.movements.length,d=WD.xDay||1;
+  _wodLog('Day '+d+' · '+w.movements[d-1].name,true);
+  if(d>=N){_wodDone(false);return;}
+  WD.xDay=d+1;tmBeep(880,.08);_xmRenderRun();
+}
+(function(){
+  const rp=renderWodPreview;renderWodPreview=function(w){if(w&&w.xmas){_xmApply();_xmPreview();const ci=document.getElementById('wr-cap-info');if(ci)ci.style.display='none';return;}rp(w);};
+  const rr=_wodRenderRun;_wodRenderRun=function(){rr();if(WD.sel&&WD.sel.xmas)_xmRenderRun();else{const p=document.getElementById('wr-xmas');if(p)p.style.display='none';document.getElementById('wr-active')?.classList.remove('xm-on');}};
+  const sw=startWod;startWod=function(){WD.xDay=1;const p=document.getElementById('wr-xmas');if(p)delete p.dataset.d;if(WD.sel&&WD.sel.xmas)_xmApply();sw();};
+  const ow=openWod;openWod=function(w){if(w&&w.xmas)_xmApply();ow(w);{const t=document.getElementById('wr-title');if(t){t.style.fontSize=w&&w.name.length>14?'1.3rem':'';t.style.maxWidth=w&&w.name.length>14?'72%':'';}}if(w&&w.xmas){const b=document.getElementById('wr-badge');if(b){b.textContent='CHRISTMAS';b.className='wod-type-badge wod-type-xmas';}}};
+  _xmApply();
+})();
+
+// ── HD card images (V47): 1000 px files in cards/classic and cards/crossfit, embedded small ones as fallback ──
+let HD_ON=false;
+const JOKER_NAMES=['joker_diablotin','joker_farceur','joker_grand_fou','joker_piege'];
+const JOKER_HD={classic:JOKER_NAMES.map(n=>'cards/classic/'+n+'.webp'),crossfit:JOKER_NAMES.map(n=>'cards/crossfit/'+n+'.webp')};
+const CARD_IMAGES_SMALL={...CARD_IMAGES},CARD_IMAGES_CROSSFIT_SMALL={...CARD_IMAGES_CROSSFIT};
+(function _hdInit(){
+  const t=new Image();
+  t.onload=()=>{
+    Object.keys(CARD_IMAGES).forEach(k=>CARD_IMAGES[k]='cards/classic/'+k+'.webp');
+    Object.keys(CARD_IMAGES_CROSSFIT).forEach(k=>CARD_IMAGES_CROSSFIT[k]='cards/crossfit/'+k+'.webp');
+    HD_ON=true;
+    const j=document.getElementById('hero-joker');if(j)j.src=JOKER_HD.crossfit[1];
+    try{if(document.getElementById('s-tarot-play')?.classList.contains('on'))GT.players.forEach((_,i)=>renderTarotPanel(i));}catch(e){}
+  };
+  t.src='cards/classic/dos.webp';
+})();
+// if one HD file is missing, fall back to the embedded picture
+document.addEventListener('error',e=>{const im=e.target;if(!(im instanceof HTMLImageElement))return;const m=/cards\/(classic|crossfit)\/([\w]+)\.webp/.exec(im.getAttribute('src')||'');if(!m)return;const sm=(m[1]==='crossfit'?CARD_IMAGES_CROSSFIT_SMALL:CARD_IMAGES_SMALL)[m[2]];if(sm)im.src=sm;},true);
 function _initGameBars(){
   setTimeout(_watchTarotClock,0);
   Object.entries(GAME_BAR).forEach(([id,[g,lbl]])=>{
