@@ -2,7 +2,7 @@
 
 Jeux de fitness en groupe pour la box, dans une seule page web qui s'installe comme une app sur iPhone ou Android. Pas de compte, pas de serveur : tout tourne dans le téléphone.
 
-**👉 Ouvrir l'app : https://TON-NOM.github.io/NOM-DU-DEPOT/**
+**👉 Ouvrir l'app : https://github.com/jbsiba/ROWOD**
 
 ---
 
