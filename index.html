@@ -1611,6 +1611,11 @@ try{var _h=document.documentElement;_h.lang='en';_h.setAttribute('translate','no
     <div style="font-size:.72rem;color:var(--fg3);margin-top:8px;">Auto follows your device setting. Saved on this device.</div>
   </div>
   <div class="about-section">
+    <div class="about-section-title">Tarot cards</div>
+    <div class="credit-row"><div id="hd-status" style="font-weight:700;font-size:.88rem">Checking…</div></div>
+    <div id="hd-detail" style="font-size:.72rem;color:var(--fg3);margin-top:6px"></div>
+  </div>
+  <div class="about-section">
     <div class="about-section-title">Concept & Design</div>
     <div class="credit-row">
       <div style="font-size:1.4rem;">🏋️</div>
@@ -8128,11 +8133,19 @@ const CARD_IMAGES_SMALL={...CARD_IMAGES},CARD_IMAGES_CROSSFIT_SMALL={...CARD_IMA
     Object.keys(CARD_IMAGES).forEach(k=>CARD_IMAGES[k]='cards/classic/'+k+'.webp');
     Object.keys(CARD_IMAGES_CROSSFIT).forEach(k=>CARD_IMAGES_CROSSFIT[k]='cards/crossfit/'+k+'.webp');
     HD_ON=true;
+    _hdStatus();
     const j=document.getElementById('hero-joker');if(j)j.src=JOKER_HD.crossfit[1];
     try{if(document.getElementById('s-tarot-play')?.classList.contains('on'))GT.players.forEach((_,i)=>renderTarotPanel(i));}catch(e){}
   };
+  t.onerror=()=>_hdStatus();
   t.src='cards/classic/dos.webp';
 })();
+function _hdStatus(){
+  const a=document.getElementById('hd-status'),b=document.getElementById('hd-detail');if(!a)return;
+  if(HD_ON){a.innerHTML='<span style="color:#22c55e">●</span> HD cards ✓';b.textContent='1000 px pictures loaded from the cards/ folder (Classic + CrossFit).';}
+  else{a.innerHTML='<span style="color:#f59e0b">●</span> Standard cards';b.textContent='The cards/ folder was not found next to index.html — the small built-in pictures are used.';}
+}
+setTimeout(_hdStatus,4000);
 // if one HD file is missing, fall back to the embedded picture
 document.addEventListener('error',e=>{const im=e.target;if(!(im instanceof HTMLImageElement))return;const m=/cards\/(classic|crossfit)\/([\w]+)\.webp/.exec(im.getAttribute('src')||'');if(!m)return;const sm=(m[1]==='crossfit'?CARD_IMAGES_CROSSFIT_SMALL:CARD_IMAGES_SMALL)[m[2]];if(sm)im.src=sm;},true);
 function _initGameBars(){
