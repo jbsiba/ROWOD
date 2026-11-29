@@ -2331,6 +2331,12 @@ document.addEventListener('touchmove',e=>{
 // ── Roster & Pool persistence ───────────────────────────────────
 function loadRoster(){
   try{ROSTER=JSON.parse(localStorage.getItem('wh_roster')||'[]');}catch{ROSTER=[];}
+  // fresh install / new device: start with two ready-made players (handy for testing)
+  if(!ROSTER.length){
+    ROSTER=[{id:'p_default_1',name:'Player 1',avatar:''},{id:'p_default_2',name:'Player 2',avatar:''}];
+    saveRoster();
+    if(typeof HUB_SEL!=='undefined'&&!HUB_SEL.length)HUB_SEL.push('p_default_1','p_default_2');
+  }
 }
 function saveRoster(){
   try{localStorage.setItem('wh_roster',JSON.stringify(ROSTER));}catch{}
