@@ -317,6 +317,13 @@ input:focus{border-color:var(--acc)}
 .wr-step-rx{font-size:.82rem;color:var(--fg3);margin-top:4px}
 .wr-step-note{font-size:.75rem;color:var(--fg2);font-style:italic;margin-top:2px}
 /* ── WOD run clock ── */
+.wr-clkrow{display:contents}
+.wr-clkrow .wr-cc.side,.wr-clkrow .wr-cl{display:none}
+.wr-clkrow.on{display:flex;justify-content:center;align-items:flex-end;gap:clamp(18px,7vw,40px);margin:8px 0 6px;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.wr-clkrow.on .wr-cc{display:flex;flex-direction:column;align-items:flex-start}
+.wr-clkrow.on .wr-cl{display:block;font-size:.66rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--fg3);margin-bottom:2px;padding-left:2px}
+.wr-clkrow.on .wr-clock{margin:0;line-height:.9}
+.wr-clkrow.on .side b{font-family:'Barlow Condensed',sans-serif;font-weight:900;font-size:clamp(1.8rem,9vw,2.6rem);line-height:1;color:var(--acc);font-variant-numeric:tabular-nums;padding-bottom:.12em}
 .wr-clock{font-family:'Barlow Condensed',sans-serif;font-weight:900;font-size:6.2rem;line-height:1;text-align:center;transition:color .18s;font-variant-numeric:tabular-nums;margin:8px 0 4px}
 /* ── WOD mvt preview rows ── */
 .wr-mvt-row{display:flex;align-items:center;gap:10px;padding:9px 14px;border-bottom:1px solid var(--bdr)}
@@ -991,6 +998,7 @@ body:not(.has-tabbar) .rk-go{bottom:calc(12px + env(safe-area-inset-bottom,0px))
 .xm-pick span{margin-left:auto}
 .xm-pick small{margin-left:6px!important}
 .wr-log-row .s.faster{color:#22c55e}
+.wr-log-row .s.slower{color:#ef4444}
 
 /* Triple X mode (V64) */
 .pv-mode{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:-4px 0 12px}
@@ -1147,7 +1155,7 @@ body:not(.has-tabbar) .rk-go{bottom:calc(12px + env(safe-area-inset-bottom,0px))
 .tdt-pl button b{color:var(--acc);font-weight:700}
 </style>
 <script>
-const APP_VERSION='1.101',APP_YEAR='2026';
+const APP_VERSION='1.104',APP_YEAR='2026';
 const GAME_TITLE={rowod:'ROWOD',tarot:'TAROT WOD',flip:'FLIPPING HELL'};
 document.addEventListener('DOMContentLoaded',()=>{const v=document.getElementById('app-version');if(v)v.textContent='V'+APP_VERSION+' · '+APP_YEAR;});
 
@@ -2005,7 +2013,7 @@ try{var _h=document.documentElement;_h.lang='en';_h.setAttribute('translate','no
   <div style="text-align:center;margin-bottom:28px;">
     <div class="about-logo">ROWOD</div>
     <div style="font-family:'Barlow Condensed',sans-serif;font-weight:900;font-size:1.4rem;letter-spacing:.04em;line-height:1;margin-bottom:6px;">WOD HUB</div>
-    <div style="font-size:.72rem;color:var(--fg3);letter-spacing:.1em;text-transform:uppercase;" id="app-version">V1.101 · 2026</div>
+    <div style="font-size:.72rem;color:var(--fg3);letter-spacing:.1em;text-transform:uppercase;" id="app-version">V1.104 · 2026</div>
   </div>
   <div class="about-section">
     <div class="about-section-title">Appearance</div>
@@ -8558,7 +8566,7 @@ function _wodRecalcLog(){let p=0;(WD.log||[]).forEach(e=>{e.split=Math.max(0,e.t
 function _wodRenderLog(){
   const L=WD.log||[];
   const delta=i=>{if(!L[i].round)return null;if(L[i].cap)return '';for(let j=i-1;j>=0;j--)if(L[j].round&&!L[j].cap){const d=L[i].split-L[j].split;return (d>=0?'+':'−')+fmtMs(Math.abs(d));}return '';};
-  const html=L.length?L.map((e,i)=>({e,i})).reverse().map(({e,i})=>{const dl=delta(i);return `<div class="wr-log-row${i===L.length-1?' last':''}${e.round?' rnd':''}${e.cap?' cap':''}"><span class="n">${i+1}</span><span class="l">${e.label}</span>${dl===null?`<span class="s">+${fmtMs(e.split)}</span><span class="t">${fmtMs(e.t)}</span>`:`<span class="s${dl.startsWith('−')?' faster':''}">${dl}</span><span class="t">${fmtMs(e.split)}</span>`}</div>`;}).join(''):'';
+  const html=L.length?L.map((e,i)=>({e,i})).reverse().map(({e,i})=>{const dl=delta(i);return `<div class="wr-log-row${i===L.length-1?' last':''}${e.round?' rnd':''}${e.cap?' cap':''}"><span class="n">${i+1}</span><span class="l">${e.label}</span>${dl===null?`<span class="s">+${fmtMs(e.split)}</span><span class="t">${fmtMs(e.t)}</span>`:`<span class="s${dl.startsWith('−')?' faster':dl.startsWith('+')&&dl!=='+00:00'?' slower':''}">${dl}</span><span class="t">${fmtMs(e.split)}</span>`}</div>`;}).join(''):'';
   ['wr-log','wr-done-log'].forEach(id=>{const el=document.getElementById(id);if(el)el.innerHTML=html;});
 }
 
@@ -8866,6 +8874,8 @@ function _txRenderRun(){
     requestAnimationFrame(()=>_xmFitListEl('tx-list'));
     return;
   }
+  // For Time: make sure nothing left over from an ExMOM run keeps NEXT disabled
+  {const nb=document.getElementById('tx-next');if(nb){nb.disabled=false;const t=r>=N?'FINISH':'NEXT';if(nb.textContent!==t)nb.textContent=t;}p.classList.remove('tx-rest');}
   if(p.dataset.r==String(r))return;p.dataset.r=r;
   document.getElementById('tx-rnd').textContent='ROUND '+r;
   document.getElementById('tx-of').textContent='/ '+N;
@@ -9661,6 +9671,37 @@ function openCoinViewer(st){
 function _coinEyes(){const el=document.getElementById('coin-eyes');if(!el)return;el.innerHTML=Object.keys(COIN_STYLES).map(k=>`<button onclick="openCoinViewer('${k}')"><svg class="ic" viewBox="0 0 24 24"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>${COIN_STYLES[k].s||COIN_STYLES[k].n}</button>`).join('');}
 function _heroCoin(){const f=document.querySelector('.hc-f'),b=document.querySelector('.hc-b');if(f)f.innerHTML=`<img src="${coinSrc('crossfit',0)}" alt="">`;if(b)b.innerHTML=`<img src="${coinSrc('crossfit','pile')}" alt="">`;}
 document.addEventListener('DOMContentLoaded',()=>{_coinEyes();_heroCoin();});
+// ── Round WODs: total time + current round time, tap to swap which one is big (V102) ──
+let _clkSwap=(()=>{try{return localStorage.getItem('wh_clkswap')==='1';}catch(e){return false;}})();
+function _wodRoundInfo(){
+  const w=WD.sel;if(!w||!['running','paused'].includes(WD.state))return null;
+  const L=(WD.log||[]).filter(e=>e.round);const last=L.length?Math.max(...L.map(e=>e.t)):0;const n=L.length+1;
+  if(w.triplex){const R=Math.min(WD.txR||1,w.rounds||99);if(w.txMode==='emom'){const st=(R-1)*w.txInt;return {start:st,lbl:'Round '+R+' · left',left:Math.max(0,w.txInt-((WD.elapsedMs||0)-st))};}return {start:last,lbl:'Round '+R};}
+  if(typeof _mpOn==='function'&&_mpOn()){if((WD.mpPh||0)!==1)return null;const R=WD.mpR||1;if(w.mpMode==='emom'){const st=WD.mpT0+(R-1)*w.mpInt;return {start:st,lbl:'Round '+R+' · left',left:Math.max(0,w.mpInt-((WD.elapsedMs||0)-st))};}return {start:WD.mpRoundStart||WD.mpT0||0,lbl:'Round '+R};}
+  if(w.xmas)return {start:last,lbl:'Day '+n};
+  if(w.type==='rounds')return {start:last,lbl:'Round '+(WD.round||n)};
+  return null;
+}
+function _wodDualClock(){
+  const clock=document.getElementById('wr-clock');if(!clock)return;
+  const info=_wodRoundInfo();let row=document.getElementById('wr-clkrow');
+  if(!info){if(row){row.classList.remove('on');}clock.classList.remove('dual');return;}
+  if(!row){
+    row=document.createElement('div');row.id='wr-clkrow';row.className='wr-clkrow';
+    clock.parentNode.insertBefore(row,clock);
+    row.innerHTML='<div class="wr-cc main"><div class="wr-cl" id="wr-cl1"></div></div><div class="wr-cc side" id="wr-clock2"><div class="wr-cl" id="wr-cl2"></div><b id="wr-cv2"></b></div>';
+    row.querySelector('.main').appendChild(clock);
+    row.onclick=wodSwapClock;
+  }
+  row.classList.add('on');clock.classList.add('dual');
+  const tot=WD.elapsedMs||0,rd=info.left!=null?info.left:Math.max(0,tot-info.start);
+  clock.textContent=fmtMs(_clkSwap?rd:tot);
+  document.getElementById('wr-cl1').textContent=_clkSwap?info.lbl:'Total time';
+  document.getElementById('wr-cl2').textContent=_clkSwap?'Total time':info.lbl;
+  document.getElementById('wr-cv2').textContent=fmtMs(_clkSwap?tot:rd);
+}
+function wodSwapClock(){_clkSwap=!_clkSwap;try{localStorage.setItem('wh_clkswap',_clkSwap?'1':'0');}catch(e){}_wodDualClock();}
+(function(){const rr=_wodRenderRun;_wodRenderRun=function(){rr();try{_wodDualClock();}catch(e){}};})();
 </script>
 
 
