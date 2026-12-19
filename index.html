@@ -1198,6 +1198,8 @@ body:not(.has-tabbar) .rk-go{bottom:calc(12px + env(safe-area-inset-bottom,0px))
 .we-bot{display:flex;gap:8px;padding:10px 14px}
 .we-add,.we-reset{border:1.5px solid var(--bdr);background:transparent;color:var(--fg2);border-radius:20px;padding:6px 12px;font-size:.8rem;font-weight:700;cursor:pointer}
 .we-add{border-color:var(--acc);color:var(--acc)}
+#tarot-panels .tp-name{touch-action:none}
+#tarot-panels.compact .tp-head{z-index:3}#tarot-panels.compact .tp-head .tp-name{pointer-events:auto}
 .tp-name.curse-blink{animation:curseBlink .45s}.cursed .tp-name.curse-blink{animation:curseBlink .45s 2}
 @keyframes curseBlink{30%{opacity:.25}}
 html,body,body *{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
@@ -1214,7 +1216,7 @@ input,textarea,[contenteditable],input *,textarea *{-webkit-user-select:text!imp
 .tdt-pl button b{color:var(--acc);font-weight:700}
 </style>
 <script>
-const APP_VERSION='1.122',APP_YEAR='2026';
+const APP_VERSION='1.124',APP_YEAR='2026';
 const GAME_TITLE={rowod:'ROWOD',tarot:'TAROT WOD',flip:'FLIPPING HELL'};
 document.addEventListener('DOMContentLoaded',()=>{const v=document.getElementById('app-version');if(v)v.textContent='V'+APP_VERSION+' · '+APP_YEAR;});
 
@@ -2085,7 +2087,7 @@ try{var _h=document.documentElement;_h.lang='en';_h.setAttribute('translate','no
   <div style="text-align:center;margin-bottom:28px;">
     <div class="about-logo">ROWOD</div>
     <div style="font-family:'Barlow Condensed',sans-serif;font-weight:900;font-size:1.4rem;letter-spacing:.04em;line-height:1;margin-bottom:6px;">WOD HUB</div>
-    <div style="font-size:.72rem;color:var(--fg3);letter-spacing:.1em;text-transform:uppercase;" id="app-version">V1.122 · 2026</div>
+    <div style="font-size:.72rem;color:var(--fg3);letter-spacing:.1em;text-transform:uppercase;" id="app-version">V1.124 · 2026</div>
   </div>
   <div class="about-section">
     <div class="about-section-title">Appearance</div>
@@ -10037,15 +10039,21 @@ function _tarotPop(pi,deck){
   const c=deck[best];deck[best]=deck[deck.length-1];deck[deck.length-1]=c;return deck.pop();
 }
 (function(){
-  let t=null,sx=0,sy=0;
+  // pointer events + touch-action:none on the name: iOS no longer turns the hold into a scroll / text gesture
+  let t=null,sx=0,sy=0,fired=0;
   const start=e=>{const n=e.target.closest&&e.target.closest('#tarot-panels .tp-name');if(!n)return;const p=n.closest('[id^="tp-"]');if(!p)return;const pi=+p.id.slice(3);
-    const pt=e.touches?e.touches[0]:e;sx=pt.clientX;sy=pt.clientY;
-    t=setTimeout(()=>{t=null;const id=GT.ids&&GT.ids[pi];if(!id)return;if(_CURSE.has(id))_CURSE.delete(id);else _CURSE.add(id);
+    sx=e.clientX;sy=e.clientY;clearTimeout(t);
+    t=setTimeout(()=>{t=null;fired=Date.now();const id=GT.ids&&GT.ids[pi];if(!id)return;if(_CURSE.has(id))_CURSE.delete(id);else _CURSE.add(id);
       try{navigator.vibrate&&navigator.vibrate(_CURSE.has(id)?[20,60,20]:15);}catch(e){}
-      p.classList.toggle('cursed',_CURSE.has(id));n.classList.remove('curse-blink');void n.offsetWidth;n.classList.add('curse-blink');},1500);};
-  const cancel=e=>{if(!t)return;if(e&&e.touches&&e.touches[0]){const pt=e.touches[0];if(Math.abs(pt.clientX-sx)<10&&Math.abs(pt.clientY-sy)<10)return;}clearTimeout(t);t=null;};
-  document.addEventListener('touchstart',start,{passive:true});document.addEventListener('mousedown',start);
-  ['touchend','touchcancel','mouseup','touchmove'].forEach(ev=>document.addEventListener(ev,cancel,{passive:true}));
+      const P=document.getElementById('tp-'+pi);if(P)P.classList.toggle('cursed',_CURSE.has(id));
+      const N=P&&P.querySelector('.tp-name');if(N){N.classList.remove('curse-blink');void N.offsetWidth;N.classList.add('curse-blink');}},1200);};
+  const move=e=>{if(t&&(Math.abs(e.clientX-sx)>14||Math.abs(e.clientY-sy)>14)){clearTimeout(t);t=null;}};
+  const stop=()=>{if(t){clearTimeout(t);t=null;}};
+  document.addEventListener('pointerdown',start,true);document.addEventListener('pointermove',move,true);
+  document.addEventListener('pointerup',stop,true);document.addEventListener('pointercancel',stop,true);
+  // the release after a hold must not draw a card
+  document.addEventListener('click',e=>{if(Date.now()-fired<700&&e.target.closest&&e.target.closest('#tarot-panels')){e.stopPropagation();e.preventDefault();}},true);
+  document.addEventListener('contextmenu',e=>{if(e.target.closest&&e.target.closest('#tarot-panels'))e.preventDefault();},true);
 })();
 </script>
 
