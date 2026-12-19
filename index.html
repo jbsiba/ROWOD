@@ -1200,7 +1200,8 @@ body:not(.has-tabbar) .rk-go{bottom:calc(12px + env(safe-area-inset-bottom,0px))
 .we-add{border-color:var(--acc);color:var(--acc)}
 .tp-name.curse-blink{animation:curseBlink .45s}.cursed .tp-name.curse-blink{animation:curseBlink .45s 2}
 @keyframes curseBlink{30%{opacity:.25}}
-#tarot-panels,#tarot-panels *{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+html,body,body *{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+input,textarea,[contenteditable],input *,textarea *{-webkit-user-select:text!important;user-select:text!important;-webkit-touch-callout:default!important}
 .cursed .tp-name::after{content:'';display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--fg3);opacity:.55;margin-left:6px;vertical-align:middle}
 .tdeck-tot{font-size:.74rem;font-weight:800;color:var(--fg2);text-transform:none;letter-spacing:0;text-align:right;white-space:nowrap}
 .tdt-mix{font-size:.74rem;color:var(--fg3);margin-top:6px!important;line-height:1.5}
@@ -1213,7 +1214,7 @@ body:not(.has-tabbar) .rk-go{bottom:calc(12px + env(safe-area-inset-bottom,0px))
 .tdt-pl button b{color:var(--acc);font-weight:700}
 </style>
 <script>
-const APP_VERSION='1.121',APP_YEAR='2026';
+const APP_VERSION='1.122',APP_YEAR='2026';
 const GAME_TITLE={rowod:'ROWOD',tarot:'TAROT WOD',flip:'FLIPPING HELL'};
 document.addEventListener('DOMContentLoaded',()=>{const v=document.getElementById('app-version');if(v)v.textContent='V'+APP_VERSION+' · '+APP_YEAR;});
 
@@ -2084,7 +2085,7 @@ try{var _h=document.documentElement;_h.lang='en';_h.setAttribute('translate','no
   <div style="text-align:center;margin-bottom:28px;">
     <div class="about-logo">ROWOD</div>
     <div style="font-family:'Barlow Condensed',sans-serif;font-weight:900;font-size:1.4rem;letter-spacing:.04em;line-height:1;margin-bottom:6px;">WOD HUB</div>
-    <div style="font-size:.72rem;color:var(--fg3);letter-spacing:.1em;text-transform:uppercase;" id="app-version">V1.121 · 2026</div>
+    <div style="font-size:.72rem;color:var(--fg3);letter-spacing:.1em;text-transform:uppercase;" id="app-version">V1.122 · 2026</div>
   </div>
   <div class="about-section">
     <div class="about-section-title">Appearance</div>
